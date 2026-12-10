@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a natural number.",
+      "id": "natural-exponent",
+      "lean_fragment": "∀ k : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$23\\mid 19^k+4^k$",
+      "id": "exact-division",
+      "lean_fragment": "23 ∣ 19 ^ k + 4 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the integer quotient $\\frac{19^k+4^k}{23}$ is prime.",
+      "id": "prime-quotient",
+      "lean_fragment": "Nat.Prime ((19 ^ k + 4 ^ k) / 23)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\frac{19^k+4^k}{23}$ is an exact integer quotient and is prime, then $k$ is prime.",
+      "id": "prime-exponent",
+      "lean_fragment": "23 ∣ 19 ^ k + 4 ^ k → Nat.Prime ((19 ^ k + 4 ^ k) / 23) → Nat.Prime k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d03d22bb555ef1649c8c901290b99cb0015624a",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the conjecture for every natural exponent with exact divisibility and a prime quotient. The pending proof contribution cites the corresponding fixed theorem directly.",
+      "credit": "Robert Price is credited as the OEIS A231329 entry author on November 7, 2013. The original conjecture appears in the first comment. The TrureTuring team supplies the complete formal proof in result_a231329 at the fixed revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "OEIS A231329 collects natural exponents that yield prime exact quotients when the sum of the powers of 19 and 4 is divided by 23. The conjecture gives a necessary condition for membership in this sequence.",
+      "statement": "Let $k$ be a natural number. If $\\frac{19^k+4^k}{23}$ is an exact integer quotient and is prime, then $k$ is prime.",
+      "title": "Robert Price’s prime-exponent conjecture for OEIS A231329"
+    },
+    "zh": {
+      "contribution": "形式化目标显式要求整除和整数商为素数，并覆盖全部自然数指数。拟提交的解答直接引用固定上游声明，证明方向与原猜想一致。",
+      "credit": "OEIS A231329 作者栏署名罗伯特·普赖斯，日期为 2013 年 11 月 7 日，猜想见评论栏首条。TrureTuring 团队在固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 result_a231329 中给出完整形式化证明。",
+      "motivation": "OEIS A231329 收集将 19 和 4 的同次幂之和除以 23 得到整数素数商的自然数指数。原猜想给出指数成为该数列项的必要条件。",
+      "statement": "设 $k$ 为自然数。若 $\\frac{19^k+4^k}{23}$ 是整除所得的整数且为素数，则 $k$ 为素数。",
+      "title": "罗伯特·普赖斯的 OEIS A231329 素数指数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163014-21AC-price-a231329-prime-exponent",
+  "review_scope": {
+    "boundary_cases": "The natural domain includes k=0 and k=1. At zero the numerator is 2 and the divisibility antecedent fails. At one the numerator is 23 and the exact quotient is 1, which fails primality.",
+    "correspondence": {
+      "conclusion": "Every natural exponent meeting both hypotheses is prime. The final Nat.Prime k refers to the exponent named in the OEIS sequence definition.",
+      "correspondence": "The English and Chinese statements and assumptions retain the same bases, exponent, denominator, exactness, prime quotient and implication direction as the archived NAME and COMMENTS. The frozen Target.lean encodes those conditions literally.",
+      "definitions": "Sequence membership means an exact integer quotient of the sum of the kth powers of 19 and 4 by 23, with that quotient prime. Nat.Prime expresses ordinary natural number primality in both uses.",
+      "hypotheses": "For each natural k, the 23-divisibility of the entire sum ensures exact division. The natural quotient must then satisfy Nat.Prime, precisely encoding the membership predicate.",
+      "reviewer": "site-review-t0jiSIHxM4BRvxbFeDuYBFCmE-0-t8RjTOXcok3W6v8",
+      "scope": "This target covers the entire first comment of A231329. The second comment gives a separate lower bound for the fifth term. The related A228558 conjecture has independent bases and denominator and its own permanent problem ID.",
+      "source_statement": "The archived OEIS A231329 NAME at HTML line 131 defines numbers k such that (19^k + 4^k)/23 is prime. COMMENTS line 200 states “Conjecture: All terms are prime.” The two clauses together specify the universal implication."
+    },
+    "dependencies": "The source meaning requires natural exponentiation, addition, exact divisibility, natural division and Nat.Prime, all expressed using the Mathlib import. The fixed upstream result provides precisely the target implication.",
+    "domains": "The sole quantified variable k has type ℕ, so all nonnegative integer exponents are covered. The sequence consists of natural exponents and ordinary positive integer primes.",
+    "nonvacuity": "The archived A231329 data list at HTML line 148 includes 7, 11, 211 and 14461 as terms. In particular it records admissible exponents for which the membership antecedent holds.",
+    "preparer": "site-publication-4d03d22bb555ef1649c8c901290b99cb0015624a",
+    "reviewer": "site-review-t0jiSIHxM4BRvxbFeDuYBFCmE-0-t8RjTOXcok3W6v8",
+    "source_sha256": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e",
+    "target_digest": "ae3d24aebcfc32e7e330b136424833da937c0d5a732c7e79db621191e2a16b63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Price"
+    ],
+    "locator": "OEIS A231329, first comment in COMMENTS (%C), “Conjecture: All terms are prime.” The sequence is defined in NAME (%N). AUTHOR (%A) credits Robert Price and dates the entry November 7, 2013.",
+    "path": "README.md",
+    "prior_credit": "Robert Price proposed the conjecture in OEIS A231329. The TrureTuring team proved the full implication for every natural exponent in D5.S3.Arith.Congruence.PricePrimeQuotientExponent.result_a231329 at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "4d03d22bb555ef1649c8c901290b99cb0015624a",
+    "sha256": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e"
+  },
+  "source_digest": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e",
+  "sources": {
+    "README.md": {
+      "sha256": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 23 ∣ 19 ^ k + 4 ^ k → Nat.Prime ((19 ^ k + 4 ^ k) / 23) → Nat.Prime k\n",
+    "state": "preparing",
+    "target_digest": "ae3d24aebcfc32e7e330b136424833da937c0d5a732c7e79db621191e2a16b63"
+  },
+  "target_id": "proposition"
+}

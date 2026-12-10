@@ -24,6 +24,30 @@
           "value": "这条猜想给出了指数产生素数商并成为 A231329 数列项的必要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural domain includes k=0 and k=1. At zero the numerator is 2 and the divisibility antecedent fails. At one the numerator is 23 and the exact quotient is 1, which fails primality.",
+        "correspondence": {
+          "conclusion": "Every natural exponent meeting both hypotheses is prime. The final Nat.Prime k refers to the exponent named in the OEIS sequence definition.",
+          "correspondence": "The English and Chinese statements and assumptions retain the same bases, exponent, denominator, exactness, prime quotient and implication direction as the archived NAME and COMMENTS. The frozen Target.lean encodes those conditions literally.",
+          "definitions": "Sequence membership means an exact integer quotient of the sum of the kth powers of 19 and 4 by 23, with that quotient prime. Nat.Prime expresses ordinary natural number primality in both uses.",
+          "hypotheses": "For each natural k, the 23-divisibility of the entire sum ensures exact division. The natural quotient must then satisfy Nat.Prime, precisely encoding the membership predicate.",
+          "reviewer": "site-review-t0jiSIHxM4BRvxbFeDuYBFCmE-0-t8RjTOXcok3W6v8",
+          "scope": "This target covers the entire first comment of A231329. The second comment gives a separate lower bound for the fifth term. The related A228558 conjecture has independent bases and denominator and its own permanent problem ID.",
+          "source_statement": "The archived OEIS A231329 NAME at HTML line 131 defines numbers k such that (19^k + 4^k)/23 is prime. COMMENTS line 200 states “Conjecture: All terms are prime.” The two clauses together specify the universal implication."
+        },
+        "dependencies": "The source meaning requires natural exponentiation, addition, exact divisibility, natural division and Nat.Prime, all expressed using the Mathlib import. The fixed upstream result provides precisely the target implication.",
+        "domains": "The sole quantified variable k has type ℕ, so all nonnegative integer exponents are covered. The sequence consists of natural exponents and ordinary positive integer primes.",
+        "evidence": {
+          "audit_sha256": "647cb02cfa644230dcd241aa57bdcb903b56a7b04aafdad0ba244cf8ca819c5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5eca4e4f9e8dd8589b19c97d8aee5bd6e909962e22cd3ef743e832de3e113ba5"
+        },
+        "nonvacuity": "The archived A231329 data list at HTML line 148 includes 7, 11, 211 and 14461 as terms. In particular it records admissible exponents for which the membership antecedent holds.",
+        "preparer": "site-publication-4d03d22bb555ef1649c8c901290b99cb0015624a",
+        "reviewer": "site-review-t0jiSIHxM4BRvxbFeDuYBFCmE-0-t8RjTOXcok3W6v8",
+        "source_sha256": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e",
+        "target_digest": "ae3d24aebcfc32e7e330b136424833da937c0d5a732c7e79db621191e2a16b63"
+      },
       "source": {
         "authors": [
           "Robert Price"
@@ -34,7 +58,7 @@
         "revision": "4d03d22bb555ef1649c8c901290b99cb0015624a",
         "sha256": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae3d24aebcfc32e7e330b136424833da937c0d5a732c7e79db621191e2a16b63"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=0 the numerator is 2, so exact divisibility fails. At k=1 the exact quotient is 1, so the primality hypothesis fails.",
+      "clause": "natural-exponent",
+      "conclusion": "The same quantified exponent k is the term whose primality is asserted by the first comment of the source.",
+      "definitions": "The k variable is the power exponent in both bases in the NAME and is represented as the natural number k in the frozen target.",
+      "dependencies": "Natural exponentiation and the natural number type are the ordinary Mathlib meanings needed for the source domain.",
+      "hypotheses": "The quantification ranges over all naturals, with exact divisibility and quotient primality following as the two membership conditions.",
+      "nonvacuity": "The archived data list includes k=7 as an actual term, showing the source membership condition has instances.",
+      "quantifiers": "The NAME defines the sequence by membership and the first COMMENTS entry says all terms, giving universal quantification over natural exponents.",
+      "scope_and_credit": "The universal range belongs to Robert Price’s A231329 conjecture. The fixed TrureTuring declaration at lines 122–125 has the same natural parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the sum 1+1 is 2, which fails divisibility by 23. At k=1 the sum is 23, satisfying this exactness condition.",
+      "clause": "exact-division",
+      "conclusion": "Once the exact division and prime quotient conditions hold, the final implication asserts that the exponent k is prime.",
+      "definitions": "The fraction in the OEIS NAME denotes an integer prime only when the full numerator is divisible by 23. The Lean divisibility predicate records that exactness.",
+      "dependencies": "The explicit Nat divisibility condition connects rational fraction notation in the source with exact natural division in Lean.",
+      "hypotheses": "The antecedent 23 ∣ 19 ^ k + 4 ^ k requires exact divisibility of the entire two-power sum by the stated denominator.",
+      "nonvacuity": "The published sequence data include k=7, and the exact fraction at this exponent is an integer, consistent with the divisibility antecedent.",
+      "quantifiers": "For every natural exponent k the divisibility relation applies to the same numerator occurring in the sequence definition.",
+      "scope_and_credit": "Exact division is inherent in Price’s sequence definition. The upstream proof result_a231329 uses precisely this same hdvd assumption at line 123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 exact division gives 1, which is excluded by Nat.Prime. The exact-divisibility condition already excludes k=0.",
+      "clause": "prime-quotient",
+      "conclusion": "The prime quotient condition selects the source sequence members to which the conclusion Nat.Prime k applies.",
+      "definitions": "Nat.Prime is applied to the quotient of the entire sum by 23. The parentheses in the Lean expression preserve the source fraction grouping.",
+      "dependencies": "The quotient uses natural division with the verified divisibility condition, and primality uses Mathlib Nat.Prime.",
+      "hypotheses": "With the preceding divisibility assumption, natural number division agrees with the integer quotient in NAME. Its primality is the second antecedent.",
+      "nonvacuity": "The OEIS archived data list explicitly gives 7 and 11 among exponents whose exact quotients are prime.",
+      "quantifiers": "The statement tests primality of the quotient for each natural k subject to the exact-divisibility membership condition.",
+      "scope_and_credit": "The prime-quotient test is the membership criterion of Price’s NAME entry. The fixed theorem uses the same hp assumption at line 124.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values zero and one belong to the natural quantifier domain but fail a membership hypothesis, consistent with the source sequence.",
+      "clause": "prime-exponent",
+      "conclusion": "Nat.Prime k is exactly the assertion that every member of A231329 is prime. The arrow direction is from membership to primality of the exponent.",
+      "definitions": "A term of A231329 is the exponent k corresponding to an exact prime quotient, as stated by the NAME field.",
+      "dependencies": "After unfolding wishpool_target_prop the fixed theorem result_a231329 has the same natural binder, two assumptions and conclusion, so it can supply the target directly.",
+      "hypotheses": "Both exact divisibility by 23 and primality of the corresponding quotient must hold for the implication to apply.",
+      "nonvacuity": "The data line in the fixed HTML records 7, 11, 211 and 14461. The implication applies to source-recorded members.",
+      "quantifiers": "For every k in the natural domain the two hypotheses imply the primality of that same k, expressing the comment about all sequence terms.",
+      "scope_and_credit": "The source conjecture belongs to Robert Price, and the full implication is proved by the cited TrureTuring declaration. The separate fifth-term bound has its own proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5eca4e4f9e8dd8589b19c97d8aee5bd6e909962e22cd3ef743e832de3e113ba5",
+  "repository": "lean4human/L4H-20261210-163014-21AC-price-a231329-prime-exponent",
+  "reviewer_operation": "site-review-t0jiSIHxM4BRvxbFeDuYBFCmE-0-t8RjTOXcok3W6v8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived NAME at line 131 and COMMENTS at line 200 together define the sequence of natural exponents and assert that all its terms are prime. Exact divisibility by 23 captures the integer meaning of the quotient, and the second hypothesis is precisely quotient primality. The four anchored clauses cover the natural domain, exact divisibility, prime quotient and prime exponent direction. Both published translations and the frozen README agree with the frozen Lean implication. The independent fifth-term numerical bound at COMMENTS line 202 has its own scope recorded in the paper evidence. The complete fixed upstream declaration at lines 122–125 establishes the selected conjecture, with original entry authorship credited to Robert Price and the formal proof credited to TrureTuring.",
+  "source_digest": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e",
+  "target_id": "proposition"
+}
