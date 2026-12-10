@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163014-21AC-price-a231329-prime-exponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a natural number. If $\\frac{19^k+4^k}{23}$ is an exact integer quotient and is prime, then $k$ is prime.",
+          "title": "Robert Price’s prime-exponent conjecture for OEIS A231329",
+          "value": "The conjecture gives a necessary condition on the exponents that can yield prime quotients and hence occur as terms of A231329."
+        },
+        "zh": {
+          "statement": "设 $k$ 为自然数。若 $\\frac{19^k+4^k}{23}$ 是整除所得的整数且为素数，则 $k$ 为素数。",
+          "title": "罗伯特·普赖斯的 OEIS A231329 素数指数猜想",
+          "value": "这条猜想给出了指数产生素数商并成为 A231329 数列项的必要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Price"
+        ],
+        "locator": "OEIS A231329, first comment in COMMENTS (%C), “Conjecture: All terms are prime.” The sequence is defined in NAME (%N). AUTHOR (%A) credits Robert Price and dates the entry November 7, 2013.",
+        "path": "README.md",
+        "prior_credit": "Robert Price proposed the conjecture in OEIS A231329. The TrureTuring team proved the full implication for every natural exponent in D5.S3.Arith.Congruence.PricePrimeQuotientExponent.result_a231329 at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "revision": "4d03d22bb555ef1649c8c901290b99cb0015624a",
+        "sha256": "3745ddbbb5e4af6d3e4b782563b0905b5d6de5e4bef1d271bd89638a5aebff4e"
+      },
+      "state": "preparing",
+      "target_digest": "ae3d24aebcfc32e7e330b136424833da937c0d5a732c7e79db621191e2a16b63"
+    }
+  }
 }
